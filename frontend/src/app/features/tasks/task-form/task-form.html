@@ -1,0 +1,5 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="task-form">
+      <input formControlName="title" placeholder="Task Title"/>
+      <input formControlName="description" placeholder="Description"/>
+      <button type="submit" [disabled]="form.invalid">Add Task</button>
+    </form>

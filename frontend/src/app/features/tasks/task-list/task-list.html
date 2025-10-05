@@ -1,0 +1,46 @@
+<div class="task-container">
+  <div class="task-card">
+    <h1 class="title">My Tasks</h1>
+
+    <div class="add-task">
+      <input [(ngModel)]="newTask.title" placeholder="Task Title" />
+      <input [(ngModel)]="newTask.description" placeholder="Description" />
+      <button (click)="addTask()" [disabled]="!newTask.title">Add Task</button>
+    </div>
+
+    <div class="filters">
+      <button (click)="filter('all')" [class.active]="filterType === 'all'">All</button>
+      <button (click)="filter('pending')" [class.active]="filterType === 'pending'">Pending</button>
+      <button (click)="filter('completed')" [class.active]="filterType === 'completed'">Completed</button>
+    </div>
+
+    <ul class="task-list">
+      <li *ngFor="let task of filteredTasks">
+        <div class="task-info">
+          <ng-container *ngIf="editingTaskId !== task._id; else editBlock">
+            <strong>{{ task.title }}</strong>
+            <p>{{ task.description }}</p>
+          </ng-container>
+          <ng-template #editBlock>
+            <input [(ngModel)]="editModel.title" placeholder="Title" />
+            <input [(ngModel)]="editModel.description" placeholder="Description" />
+            <select [(ngModel)]="editModel.status">
+              <option value="pending">pending</option>
+              <option value="completed">completed</option>
+            </select>
+          </ng-template>
+        </div>
+        <div class="task-actions">
+          <ng-container *ngIf="editingTaskId !== task._id; else saveCancel">
+            <button class="update" (click)="startEdit(task)">✏️</button>
+            <button class="delete" (click)="deleteTask(task._id)">🗑</button>
+          </ng-container>
+          <ng-template #saveCancel>
+            <button class="save" (click)="saveEdit(task._id)">Save</button>
+            <button class="cancel" (click)="cancelEdit()">Cancel</button>
+          </ng-template>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>
